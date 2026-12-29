@@ -199,7 +199,7 @@
   <div id="start-screen">
 
     <p>
-      1参加者IDを入力してください
+      参加者ID
     </p>
 
     <input
@@ -209,7 +209,7 @@
 
 
     <p>
-      Dayを入力してください（1〜3）
+      検査日（1〜3）
     </p>
 
     <input
@@ -572,11 +572,33 @@ const instruction = {
 
 
   choices: [
-    "スタート"
+    "次へ"
   ]
 
 };
+// ========================================
+// Start
+// ========================================
 
+const start = {
+
+  type:
+    jsPsychHtmlButtonResponse,
+
+  stimulus:
+    "<p style='font-size:24px;'>" +
+    "準備ができたら、スタートボタンを押してください。" +
+    "</p>",
+
+  choices: [
+    "スタート"
+  ],
+
+  data: {
+    task: "start"
+  }
+
+};
 
 
 // ========================================
@@ -1229,84 +1251,47 @@ const debrief = {
 
 
 
+
 // ========================================
 // Experiment Timeline
 // ========================================
 
-
 function runExperiment() {
-
 
   const timeline = [];
 
+  timeline.push(fullscreen);
 
-  timeline.push(
-    fullscreen
-  );
+  timeline.push(welcome);
 
+  timeline.push(instruction);
 
-  timeline.push(
-    welcome
-  );
-
-
-  timeline.push(
-    instruction
-  );
-
-
+  timeline.push(start);
 
   // ====================================
   // 하루 3 Trial
   // ====================================
 
+  for (let i = 0; i < 3; i++) {
 
-  for (
-    let i = 0;
-    i < 3;
-    i++
-  ) {
+    timeline.push(encoding);
 
+    timeline.push(distraction);
 
-    timeline.push(
-      encoding
-    );
+    timeline.push(rest_20s);
 
-
-    timeline.push(
-      distraction
-    );
-
-
-    timeline.push(
-      rest_20s
-    );
-
-
-    timeline.push(
-      retrieval
-    );
+    timeline.push(retrieval);
 
   }
 
+  timeline.push(debrief);
 
-
-  timeline.push(
-    debrief
-  );
-
-
-
-  // ====================================
   // 실험 실행
-  // ====================================
 
-
-  jsPsych.run(
-    timeline
-  );
+  jsPsych.run(timeline);
 
 }
+
 
 
 </script>
